@@ -16,7 +16,9 @@ import {
     showProjectsPage,
     showNewProjectForm,
     processNewProjectForm,
-    projectValidation
+    projectValidation,
+    showEditProjectForm,
+    processEditProjectForm
 } from './controllers/projects.js';
 
 import {
@@ -40,6 +42,13 @@ router.post(
     '/edit-organization/:id',
     organizationValidation,
     processEditOrganizationForm
+);
+
+router.get('/edit-project/:id', showEditProjectForm);
+router.post(
+    '/edit-project/:id',
+    projectValidation,
+    processEditProjectForm
 );
 
 router.get('/projects', showProjectsPage);

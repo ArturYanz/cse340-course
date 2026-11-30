@@ -2,6 +2,7 @@
 
 <main>
     <h1><%= title %></h1>
+    
 
     <h2><%= project.title %></h2>
 
@@ -43,6 +44,11 @@
     <div>
         <a href="/assign-categories/<%= project.project_id %>">
             Edit Categories
+        </a>
+    </div>
+    <div>
+        <a href="/edit-project/<%= project.project_id %>">
+            Edit Project
         </a>
     </div>
 
