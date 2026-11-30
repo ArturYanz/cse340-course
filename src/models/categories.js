@@ -28,6 +28,37 @@ const getCategoryById = async (id) => {
     return result.rows[0];
 };
 
+
+const addCategory = async (name) => {
+
+    const query = `
+        INSERT INTO categories (name)
+        VALUES ($1)
+        RETURNING *;
+    `;
+
+    const queryParams = [name];
+    const result = await db.query(query, queryParams);
+
+    return result.rows[0];
+};
+
+const updateCategory = async (categoryId, name) => {
+
+    const query = `
+        UPDATE categories
+        SET name = $1
+        WHERE category_id = $2
+        RETURNING *;
+    `;
+
+    const queryParams = [name, categoryId];
+    const result = await db.query(query, queryParams);
+
+    return result.rows[0];
+};
+
+
 const getCategoriesByProjectId = async (projectId) => {
 
     const query = `
@@ -102,5 +133,7 @@ export {
     getCategoryById,
     getCategoriesByProjectId,
     getProjesctsByCategoryId,
-    updateCategoryAssignments
+    updateCategoryAssignments,
+    addCategory,
+    updateCategory
 };
