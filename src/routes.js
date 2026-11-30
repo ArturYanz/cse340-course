@@ -10,11 +10,22 @@ import {
     processEditOrganizationForm,
     organizationValidation
 } from './controllers/organizations.js';
-import { showProjectDetailsPage, showProjectsPage } from './controllers/projects.js';
+
+import {
+    showProjectDetailsPage,
+    showProjectsPage,
+    showNewProjectForm,
+    processNewProjectForm,
+    projectValidation
+} from './controllers/projects.js';
+
 import {
     showCategoriesPage,
-    showCategoryDetailsPage
- } from './controllers/categories.js';
+    showCategoryDetailsPage,
+    showAssignCategoriesForm,
+    processAssignCategoriesForm
+} from './controllers/categories.js';
+ 
 import { testErrorPage } from './controllers/errors.js';
 
 const router = express.Router();
@@ -34,12 +45,20 @@ router.post(
 router.get('/projects', showProjectsPage);
 router.get('/categories', showCategoriesPage);
 router.get('/category/:id', showCategoryDetailsPage);
+
+router.get('/assign-categories/:projectId', showAssignCategoriesForm);
+router.post('/assign-categories/:projectId', processAssignCategoriesForm);
+
+
 router.get('/test-error', testErrorPage);
 
 router.get('/project/:id', showProjectDetailsPage);
 
 router.get('/new-organization', showNewOrganizationForm);
 router.post('/new-organization', organizationValidation, processNewOrganizationForm);
+
+router.get('/new-project', showNewProjectForm);
+router.post('/new-project', projectValidation, processNewProjectForm);
 
 
 export default router;
