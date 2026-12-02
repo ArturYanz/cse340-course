@@ -253,3 +253,67 @@ WHERE name = 'Health and Wellness';
 
 
 -- SELECT * FROM categories;
+
+-----------------------
+-- ROLES AND USERS ! --
+-----------------------
+
+
+CREATE TABLE roles (
+	role_id SERIAL PRIMARY KEY,
+	role_name VARCHAR(50) UNIQUE NOT NULL,
+	role_description TEXT
+);
+
+
+
+
+INSERT INTO roles (role_name, role_description)
+VALUES
+	('user', 'Standard user with basic access'),
+	('admin', 'Administrator with full system access');
+
+-- SELECT * FROM roles;
+
+
+CREATE TABLE users (
+user_id SERIAL PRIMARY KEY,
+name VARCHAR(100) NOT NULL,
+email VARCHAR(100) UNIQUE NOT NULL,
+password_hash  VARCHAR(255) NOT NULL,
+role_id INTEGER REFERENCES roles(role_id),
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+-- SELECT
+--     tc.constraint_name,
+--     kcu.column_name,
+--     ccu.table_name AS foreign_table,
+--     ccu.column_name AS foreign_column
+-- FROM information_schema.table_constraints AS tc
+-- JOIN information_schema.key_column_usage AS kcu
+--     ON tc.constraint_name = kcu.constraint_name
+-- JOIN information_schema.constraint_column_usage AS ccu
+--     ON ccu.constraint_name = tc.constraint_name
+-- WHERE tc.table_name = 'users'
+-- AND tc.constraint_type = 'FOREIGN KEY';
+
+
+INSERT INTO users (name, email, password_hash, role_id)
+VALUES ('testuser', 'test@example.com', 'placeholder_hash', 1);
+
+SELECT 
+	u.user_id,
+	u.name,
+	u.email,
+	r.role_name,
+	r.role_description
+FROM users u
+JOIN roles r ON u.role_id = r.role_id;
+
+DELETE FROM users
+WHERE email = 'test@example.com';
+
+SELECT *  FROM users;
+

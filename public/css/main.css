@@ -371,3 +371,40 @@ footer p {
     color: #0c5460;
     border: 1px solid #bee5eb;
 }
+
+
+/* Password visibility button */
+
+.password-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.password-container input {
+    flex: 1;
+    min-width: 0;
+}
+
+.toggle-password {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 8px;
+    border: none;
+    background: transparent;
+    color: #666;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    color: #8c0d0d;
+}
+
+.toggle-password:focus-visible {
+    outline: 2px solid #8c0d0d;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
