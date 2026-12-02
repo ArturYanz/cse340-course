@@ -42,14 +42,14 @@
                 <% } %>
     </div>
     <div>
-        <a href="/assign-categories/<%= project.project_id %>">
-            Edit Categories
-        </a>
+        <% if (user && user.role_name==='admin' ) { %>
+            <p><a href="/assign-categories/<%= project.project_id %>">Edit Categories</a></p>
+        <% } %>
     </div>
     <div>
-        <a href="/edit-project/<%= project.project_id %>">
-            Edit Project
-        </a>
+        <% if (user && user.role_name==='admin' ) { %>
+            <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
+        <% } %>
     </div>
 
 </main>

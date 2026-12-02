@@ -17,7 +17,10 @@
             <% }) %>
     </ul>
 
-    <a href="/new-category">Add New Category</a>
+    <% if (user && user.role_name==='admin' ) { %>
+        <p><a href="/new-category">Add New Category</a></p>
+    <% } %>
+    
 
 
     
