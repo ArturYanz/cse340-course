@@ -43,7 +43,8 @@ import {
     processLogout,
     showDashboard,
     requireLogin,
-    requireRole
+    requireRole,
+    showUsersPage
 } from './controllers/users.js';
 
 const router = express.Router();
@@ -56,6 +57,8 @@ router.post('/login', processLoginForm);
 router.get('/logout', processLogout);
 
 router.get('/dashboard', requireLogin, showDashboard);
+
+router.get('/users', requireLogin, requireRole('admin'), showUsersPage);
 
 router.get('/', showHomePage);
 router.get('/organizations', showOrganizationsPage);

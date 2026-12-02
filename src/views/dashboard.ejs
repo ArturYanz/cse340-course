@@ -12,6 +12,13 @@
         <p>Email: <%= email %>
         </p>
 
+        <% if (role==='admin' ) { %>
+            <section>
+                <h3>Administration</h3>
+                <a href="/users">Manage Users</a>
+            </section>
+            <% } %>
+
     </main>
 
 <%- include('partials/footer') %>
