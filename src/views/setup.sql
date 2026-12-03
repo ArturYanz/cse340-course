@@ -315,5 +315,37 @@ JOIN roles r ON u.role_id = r.role_id;
 DELETE FROM users
 WHERE email = 'test@example.com';
 
-SELECT *  FROM users;
+-- SELECT *  FROM roles;
+
+-- SELECT *
+-- FROM users;
+
+UPDATE users
+SET role_id = (
+	SELECT role_id
+	FROM roles
+	WHERE role_name = 'admin'
+)
+WHERE email = 'admin@example.com';
+
+-- SELECT
+--     users.user_id,
+--     users.email,
+--     roles.role_name
+-- FROM users
+-- JOIN roles ON users.role_id = roles.role_id;
+
+----------------------
+-- Volunteers Table --
+ -- -- -- -- -- -- --
+
+CREATE TABLE project_volunteers (
+	user_id INTEGER NOT NULL
+		REFERENCES users(user_id) ON DELETE CASCADE,
+
+	project_id INTEGER NOT NULL 
+		REFERENCES projects(project_id) ON DELETE CASCADE,
+
+	PRIMARY KEY (user_id, project_id)
+);
 

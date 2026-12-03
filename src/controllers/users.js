@@ -4,6 +4,8 @@ import {
     authenticateUser,
     getAllUsers
 } from '../models/users.js';
+import { getProjectsByVolunteer } from '../models/projects.js';
+
 
 
 const requireLogin = (req, res, next) => {
@@ -112,16 +114,21 @@ const processLogout = (req, res) => {
     });
 };
 
-const showDashboard = (req, res) => {
+
+const showDashboard = async (req, res) => {
     const user = req.session.user;
+
+    const volunteerProjects = await getProjectsByVolunteer(user.user_id);
 
     res.render('dashboard', {
         title: 'Dashboard',
         name: user.name,
         email: user.email,
-        role: user.role_name
+        role: user.role_name,
+        volunteerProjects
     });
 };
+
 
 const showUsersPage = async (req, res) => {
     try {

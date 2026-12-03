@@ -18,7 +18,10 @@ import {
     processNewProjectForm,
     projectValidation,
     showEditProjectForm,
-    processEditProjectForm
+    processEditProjectForm,
+    processVolunteerRemoval,
+    processVolunteerSignup,
+    processDashboardVolunteerRemoval
 } from './controllers/projects.js';
 
 import {
@@ -108,6 +111,12 @@ router.post('/assign-categories/:projectId', requireRole('admin'), processAssign
 router.get('/test-error', testErrorPage);
 
 router.get('/project/:id', showProjectDetailsPage);
+
+router.post('/project/:id/volunteer', requireLogin, processVolunteerSignup);
+router.post('/project/:id/remove-volunteer', requireLogin, processVolunteerRemoval);
+
+router.post('/dashboard/project/:id/remove-volunteer', requireLogin, processDashboardVolunteerRemoval);
+
 
 router.get('/new-organization', requireRole('admin'), showNewOrganizationForm);
 router.post('/new-organization', requireRole('admin'), organizationValidation, processNewOrganizationForm);

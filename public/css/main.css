@@ -442,3 +442,192 @@ footer p {
 .users-table td:last-child {
     text-align: center;
 }
+
+/* =========================
+   Volunteer buttons
+========================= */
+
+.volunteer-section {
+    margin-top: 32px;
+    padding: 24px;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+}
+
+.volunteer-message {
+    margin: 0 0 16px;
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.volunteer-form {
+    margin: 12px 0;
+}
+
+.volunteer-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    border: 2px solid var(--color-primary);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.volunteer-button:hover {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+    transform: translateY(-1px);
+}
+
+.volunteer-button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.volunteer-remove {
+    background-color: transparent;
+    color: var(--color-primary);
+}
+
+.volunteer-remove:hover {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+}
+
+/* =========================
+   General form styles
+========================= */
+
+main form:not(.volunteer-form) {
+    margin: 28px 0;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.form-group input:not([type="checkbox"]):not([type="radio"]),
+.form-group select,
+.form-group textarea {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 15px;
+    background-color: #FFFFFF;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    transition: border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgb(114 181 139 / 18%);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #89958D;
+}
+
+main form button[type="submit"]:not(.volunteer-button) {
+    min-height: 48px;
+    padding: 12px 26px;
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    border: 2px solid var(--color-primary);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+main form button[type="submit"]:not(.volunteer-button):hover {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+main form button[type="submit"]:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Form responsive spacing */
+
+@media (max-width: 600px) {
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-group input:not([type="checkbox"]):not([type="radio"]),
+    .form-group select,
+    .form-group textarea {
+        font-size: 16px;
+    }
+
+    .volunteer-button {
+        width: 100%;
+    }
+}
+
+/* Center volunteer buttons */
+.volunteer-section {
+    text-align: center;
+}
+
+.volunteer-form {
+    display: flex;
+    justify-content: center;
+}
+
+/* Center submit buttons in regular forms */
+main form:not(.volunteer-form) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+main form:not(.volunteer-form) .form-group {
+    align-self: stretch;
+}
+
+main form:not(.volunteer-form) button[type="submit"] {
+    align-self: center;
+}

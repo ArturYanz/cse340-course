@@ -41,6 +41,32 @@
                 <p>No categories assigned.</p>
                 <% } %>
     </div>
+
+    <% if (user) { %>
+        <div class="volunteer-section">
+            <% if (isVolunteer) { %>
+                <p class="volunteer-message">
+                    You are volunteering for this project!
+                </p>
+    
+                <form class="volunteer-form" action="/project/<%= project.project_id %>/remove-volunteer" method="POST">
+                    <button class="volunteer-button volunteer-remove" type="submit">
+                        Remove yourself from this project
+                    </button>
+                </form>
+                <% } else { %>
+                    <form class="volunteer-form" action="/project/<%= project.project_id %>/volunteer" method="POST">
+                        <button class="volunteer-button" type="submit">
+                            Volunteer for this project
+                        </button>
+                    </form>
+                    <% } %>
+        </div>
+        <% } %>
+
+
+
+
     <div>
         <% if (user && user.role_name==='admin' ) { %>
             <p><a href="/assign-categories/<%= project.project_id %>">Edit Categories</a></p>

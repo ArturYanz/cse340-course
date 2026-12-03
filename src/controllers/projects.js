@@ -4,7 +4,10 @@ import {
     getUpcomingProjects,
     getProjectDetails,
     createProject,
-    updateProject
+    updateProject,
+    addVolunteer,
+    removeVolunteer,
+    getProjectsByVolunteer
  } from "../models/projects.js";
 import { getCategoriesByProjectId } from "../models/categories.js";
 import { getAllOrganizations } from "../models/organizations.js";
@@ -43,14 +46,33 @@ const showProjectsPage = async (req, res) => {
     res.render('projects', { title, projects });
 };
 
+
 const showProjectDetailsPage = async (req, res) => {
     const id = req.params.id;
     const project = await getProjectDetails(id);
     const categories = await getCategoriesByProjectId(id);
+    const user = req.session.user || null;
     const title = 'Project Details';
 
-    res.render('project', { title, project, categories });
+    let isVolunteer = false;
+
+    if (user) {
+        const volunteerProjects = await getProjectsByVolunteer(user.user_id);
+
+        isVolunteer = volunteerProjects.some(
+            volunteerProject => volunteerProject.project_id === Number(id)
+        );
+    }
+
+    res.render('project', {
+        title,
+        project,
+        categories,
+        user,
+        isVolunteer
+    });
 };
+
 
 const showNewProjectForm = async (req, res) => {
     const organizations = await getAllOrganizations();
@@ -129,6 +151,41 @@ const processNewProjectForm = async (req, res) => {
 };
 
 
+const processVolunteerSignup = async (req, res) => {
+    const projectId = req.params.id;
+    const userId = req.session.user.user_id;
+
+    await addVolunteer(userId, projectId);
+
+    req.flash('success', 'You are now volunteering for this project!');
+
+    res.redirect(`/project/${projectId}`);
+};
+
+const processVolunteerRemoval = async (req, res) => {
+    const projectId = req.params.id;
+    const userId = req.session.user.user_id;
+
+    await removeVolunteer(userId, projectId);
+
+    req.flash('success', 'You have successfully removed yourself from this project.');
+
+    res.redirect(`/project/${projectId}`);
+};
+
+
+const processDashboardVolunteerRemoval = async (req, res) => {
+    const projectId = req.params.id;
+    const userId = req.session.user.user_id;
+
+    await removeVolunteer(userId, projectId);
+
+    req.flash('success', 'You have successfully removed yourself from this project.');
+
+    res.redirect('/dashboard');
+};
+
+
 export {
     showProjectsPage,
     showProjectDetailsPage,
@@ -136,5 +193,9 @@ export {
     processNewProjectForm,
     showEditProjectForm,
     processEditProjectForm,
-    projectValidation
+    projectValidation,
+    processVolunteerSignup,
+    processVolunteerRemoval,
+    processDashboardVolunteerRemoval
+
 };

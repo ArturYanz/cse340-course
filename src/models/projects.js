@@ -114,9 +114,7 @@ const createProject = async (title, description, location, date, organizationId)
 };
 
 
-/**
- * Updates an existing project in the database.
- */
+
 const updateProject = async (
     projectId,
     title,
@@ -155,6 +153,64 @@ const updateProject = async (
     return result.rows[0].project_id;
 };
 
+// Adds user as a volunteer
+
+const addVolunteer = async (userId, projectId) => {
+    const query = `
+        INSERT INTO project_volunteers (
+            user_id,
+            project_id
+        )
+        VALUES ($1, $2)
+        ON CONFLICT (user_id, project_id) DO NOTHING;
+    `;
+
+    const queryParams = [userId, projectId];
+    const result = await db.query(query, queryParams);
+
+    return result.rowCount;
+};
+
+// Removes volunteer
+
+const removeVolunteer = async (userId, projectId) => {
+    const query = `
+        DELETE FROM project_volunteers
+        WHERE user_id = $1
+        AND project_id = $2;
+    `;
+
+    const queryParams = [userId, projectId];
+
+    const result = await db.query(query, queryParams);
+
+    return result.rowCount;
+};
+
+const getProjectsByVolunteer = async (userId) => {
+
+    const query = `
+        SELECT
+            projects.project_id,
+            projects.title,
+            projects.description,
+            projects.location,
+            projects.date,
+            organization.name AS organization_name
+        FROM projects
+        JOIN project_volunteers
+            ON projects.project_id = project_volunteers.project_id
+        JOIN organization
+            ON projects.organization_id = organization.organization_id
+        WHERE project_volunteers.user_id = $1
+        ORDER BY projects.date ASC;
+    `;
+
+    const queryParams = [userId];
+    const result = await db.query(query, queryParams);
+
+    return result.rows;
+};
 
 export {
     getAllProjects,
@@ -162,5 +218,8 @@ export {
     getUpcomingProjects,
     getProjectDetails,
     createProject,
-    updateProject
+    updateProject,
+    addVolunteer,
+    removeVolunteer,
+    getProjectsByVolunteer
 };
