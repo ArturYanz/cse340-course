@@ -349,3 +349,7 @@ CREATE TABLE project_volunteers (
 	PRIMARY KEY (user_id, project_id)
 );
 
+UPDATE users
+SET password_hash = '$2b$10$PI6InOVBTly.rYCgxLAPWeuwvSMVN4HA.0jSlwFALywQtSTTn4Np2'
+WHERE email = 'admin@example.com';
+
